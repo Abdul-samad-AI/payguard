@@ -31,6 +31,7 @@ field("send").onclick = async () => {
   const res = await fetch("/api/transfers", {method: "POST", body: JSON.stringify(body),
     headers: {"Content-Type": "application/json", "Idempotency-Key": String(Math.random())}});
   const data = await res.json();
+  field("result").style.color = res.ok ? "#15803d" : "#b91c1c";
   field("result").textContent = res.ok ? "Transfer successful" : data.error;
 };
 </script>"""

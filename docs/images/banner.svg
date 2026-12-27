@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<style>
+.a{animation:a 6s ease-in-out infinite}.b{opacity:0;animation:b 6s ease-in-out infinite}
+.no{opacity:0;animation:no 6s infinite}.gate{animation:gate 6s infinite}
+@keyframes a{0%{transform:translateX(0);opacity:1}45%{transform:translateX(800px);opacity:1}55%,100%{transform:translateX(800px);opacity:0}}
+@keyframes b{0%,28%{transform:translate(0,0);opacity:0}30%{opacity:1}55%{transform:translate(375px,0);opacity:1}72%,100%{transform:translate(335px,60px);opacity:0}}
+@keyframes no{0%,54%{opacity:0}57%,90%{opacity:1}100%{opacity:0}}
+@keyframes gate{0%,53%,75%,100%{stroke:#34d399}56%,70%{stroke:#f87171}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="1200" height="360" rx="24" fill="#1e1b4b"/>
+<text x="80" y="115" font-size="80" font-weight="800" fill="#fff">PayGuard</text>
+<text x="82" y="165" font-size="28" fill="#c7d2fe">Tests that stop money being spent twice</text>
+<line x1="200" y1="270" x2="1000" y2="270" stroke="#6366f1" stroke-width="3" stroke-dasharray="4 12"/>
+<g fill="#4338ca" stroke="#a5b4fc" stroke-width="3"><rect x="80" y="240" width="90" height="60" rx="12"/><rect x="1030" y="240" width="90" height="60" rx="12"/></g>
+<g font-size="18" fill="#c7d2fe" text-anchor="middle"><text x="125" y="328">Sender</text><text x="1075" y="328">Receiver</text></g>
+<path class="gate" d="M620 222l34 14v30c0 26-18 42-34 50-16-8-34-24-34-50v-30z" fill="#312e81" stroke="#34d399" stroke-width="5"/>
+<g font-size="22" font-weight="700" text-anchor="middle" fill="#1e1b4b">
+<g class="a"><circle cx="200" cy="270" r="20" fill="#fbbf24"/><text x="200" y="278">₹</text></g>
+<g class="b"><circle cx="200" cy="270" r="20" fill="#f87171"/><text x="200" y="278">₹</text></g></g>
+<text class="no" x="620" y="348" font-size="18" font-weight="700" fill="#f87171" text-anchor="middle">Duplicate blocked</text>
+</svg>

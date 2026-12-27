@@ -1,22 +1,29 @@
 <div align="center">
 
-# 🛡️ PayGuard
-
-**Test automation for a digital wallet: no money lost, duplicated or spent twice.**
+<img src="docs/images/banner.svg" alt="PayGuard: tests that stop money being spent twice" width="100%">
 
 ![CI](../../actions/workflows/ci.yml/badge.svg)
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
-![pytest](https://img.shields.io/badge/pytest-31_tests-0A9EDC?logo=pytest&logoColor=white)
-![Selenium](https://img.shields.io/badge/Selenium-4-43B02A?logo=selenium&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-yellow)
 
-<img src="docs/images/transfer.png" alt="PayGuard transfer screen" width="360">
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-31_tests-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-4-43B02A?style=for-the-badge&logo=selenium&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
+
+**[Demo](#-live-demo)** | **[Defect scorecard](#-does-the-suite-catch-real-bugs)** | **[Quick start](#-quick-start)** | **[QA documents](#-qa-documents)**
 
 </div>
 
-## Does the test suite actually catch bugs?
+## 🎬 Live demo
+<p align="center"><img src="docs/images/demo.gif" alt="A successful transfer, then one rejected for insufficient balance" width="340"></p>
+
+## 🐞 Does the suite catch real bugs?
 Six realistic defects can be switched on in the app. `scorecard.py` plants them one at a
 time and checks that the tests fail.
+
+<img src="docs/images/scorecard.svg" alt="Scorecard replay showing all six planted defects caught" width="100%">
+
+<details>
+<summary><b>View the results as a table</b></summary>
 
 | Planted defect | Business risk | Result |
 |---|---|---|
@@ -27,7 +34,9 @@ time and checks that the tests fail.
 | Self transfer | Invalid transaction accepted | ✅ Caught |
 | Lost ledger entry | Books do not balance | ✅ Caught |
 
-## Test coverage
+</details>
+
+## 🧪 Test coverage
 | Layer | Tests | What is verified |
 |---|---|---|
 | API (pytest + requests) | 28 | validation, boundaries, idempotency, concurrency |
@@ -42,7 +51,7 @@ flowchart LR
     T -->|SQL checks| D
 ```
 
-## Quick start
+## 🚀 Quick start
 You need Python 3.10+ and Chrome or Firefox.
 
 ```bash
@@ -64,7 +73,7 @@ pytest -v
 
 The HTML report is written to `reports/report.html`. Failed UI tests save a screenshot.
 
-## Project structure
+## 📁 Project structure
 ```
 app/          wallet service (system under test)
 pages/        page objects
@@ -74,12 +83,12 @@ scorecard.py  defect detection check
 .github/      CI: lint, tests on two browsers, scorecard
 ```
 
-## QA documents
+## 📋 QA documents
 [Test plan](docs/TEST_PLAN.md) · [Test cases](docs/TEST_CASES.md) · [Sample bug report](docs/BUG_REPORT.md)
 
-## Limitations
+## ⚠️ Limitations
 A portfolio project, not production payment software: no authentication or load testing.
 Defects are planted deliberately, and the race condition adds a short delay so it reproduces reliably.
 
-## Author
+## 👤 Author
 **Abdul Samad**
